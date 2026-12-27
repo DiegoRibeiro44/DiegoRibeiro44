@@ -1,0 +1,26 @@
+name: atualiza
+on:
+  schedule:
+    - cron: "7 */3 * * *" # a cada 3 horas; só há commit quando algo muda
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: atualiza
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r oficina/requirements.txt
+      - run: python scripts/atualiza.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Atualiza projetos"
+          git push
