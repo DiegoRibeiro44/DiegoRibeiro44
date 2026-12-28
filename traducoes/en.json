@@ -1,0 +1,155 @@
+{
+  "seletor": {
+    "atual": "{nome} (current language)"
+  },
+  "perfil": {
+    "cargo": "Full stack developer",
+    "frase": "Country by nature, developer by choice.",
+    "trabalho": "I've been building web systems end to end since 2022. These days I work on a compliance platform that gathers data from several sources, processes everything in the background on Google Cloud, and delivers dossiers and dashboards in React. Before that came a product management system in PHP and a manufacturing one built on .NET and PHP microservices, where I was also the technical lead for two teams.",
+    "caminho": "I started on the other side of the screen, auditing inventory at a distribution center. In my studies I lean toward statistics and machine learning, in R and Python. That's where a good share of the repositories below comes from, since the code I write at work isn't public.",
+    "contato": "Let's talk: [LinkedIn](https://www.linkedin.com/in/diego-lima-ribeiro)"
+  },
+  "secoes": {
+    "destaques": "Featured projects",
+    "projetos": "Other projects",
+    "estante": "My bookshelf",
+    "linguagens": "Languages in my public projects",
+    "deploy": "Can I deploy today?",
+    "oficina": "Inside the workshop"
+  },
+  "temas": {
+    "web": "Web and applications",
+    "dados": "Data and machine learning",
+    "estudos": "Studies",
+    "diversao": "Just for fun"
+  },
+  "lista": {
+    "projeto": "{n} project",
+    "projetos": "{n} projects",
+    "desenho": "Drawing for the project {titulo}",
+    "mais": "More: ",
+    "todos": "All repositories",
+    "sem_descricao": "No description yet."
+  },
+  "estante": {
+    "texto": "Each project is a book, from oldest to newest. The thickness of the spine comes from the size of the code, and the texture from the language. Some are still being written.",
+    "alt": "Hand-drawn bookshelf with one book for each public project"
+  },
+  "grafico": {
+    "projetos": "projects",
+    "exercicios": "exercises",
+    "exercicio_n": "{n} exercise",
+    "exercicios_n": "{n} exercises",
+    "linguagem": "{nome}, {conta}",
+    "e": " and ",
+    "entre": "; ",
+    "alt": "Public repositories by language: {lista}",
+    "texto": "Number of projects and exercises per language. Each folder in the study collections counts as one exercise, and a project can count toward more than one language. It measures what is published here, not experience."
+  },
+  "lua": {
+    "nova": "New moon",
+    "crescente": "Waxing moon",
+    "cheia": "Full moon",
+    "minguante": "Waning moon"
+  },
+  "deploy": {
+    "linha": "<b>{resposta}</b> {porque}",
+    "nova": {
+      "resposta": "Not yet.",
+      "porque": "A new moon is for planning."
+    },
+    "crescente": {
+      "resposta": "Go ahead.",
+      "porque": "A waxing moon is good for new features."
+    },
+    "cheia": {
+      "resposta": "Go ahead.",
+      "porque": "Full moon, ripe for the picking."
+    },
+    "minguante": {
+      "resposta": "Only if it's to delete code.",
+      "porque": "A waning moon is for pruning."
+    },
+    "sexta": {
+      "resposta": "No.",
+      "porque": "It's Friday, and no moon can help with that."
+    }
+  },
+  "dado": {
+    "linha": "<b>d20 of the day: {n}.</b> {resposta}",
+    "alt": "Twenty-sided die showing {n}",
+    "respostas": [
+      "Critical failure. It was the semicolon.",
+      "The bug only happens in production.",
+      "Works on my machine.",
+      "The cache remembered something it shouldn't have.",
+      "Conflict in package-lock.",
+      "The docs were for another version.",
+      "The test passed, but it was testing something else.",
+      "Time zones. It's always time zones.",
+      "Restarting fixed it. Nobody knows why.",
+      "A draw with the linter.",
+      "Approved, with three review comments.",
+      "The log said exactly what it was.",
+      "Found the bug while looking for another one.",
+      "Compiled without a single warning.",
+      "Didn't even need the rollback.",
+      "One index, and the query flew.",
+      "Passed code review on the first try.",
+      "More code deleted than written.",
+      "The deploy was done before the coffee.",
+      "Critical hit. Worked on the first try."
+    ]
+  },
+  "oficina": {
+    "alt": "Drawing of a pencil scribbling",
+    "texto": "This profile is a project too. Every doodle is a Python function that works out stroke, wobble and hatching, then writes one SVG per theme. Every three hours, GitHub Actions queries the GitHub API, tidies up the bookshelf, redraws the chart, and only commits if something changed.",
+    "lua": "The moon phase is calculated. The decision to deploy is still yours.",
+    "link": "Visit the workshop (in Portuguese)"
+  },
+  "projetos": {
+    "Zeeway": {
+      "frase": "What should the product team do first? Each request gets scores for impact and urgency, and the list sorts itself by priority, with filters, status and a summary.",
+      "detalhe": "Priority is never stored: the API computes it and sorts in SQL, so changing the formula doesn't mean migrating data. Comes with tests and Docker Compose; it began as a technical challenge."
+    },
+    "brazilian-ecommerce-data-mining": {
+      "frase": "Eight real tables from a marketplace become a single dataset. Out of it come the products bought together, the sentiment of the reviews and a shipping cost estimate.",
+      "detalhe": "Every model is compared with a naive guess. On the test set, the sentiment classifier reaches a macro F1 of 0.900; always answering the most common class would give 0.415."
+    },
+    "cifar10-cnn-classifier": {
+      "frase": "Airplane, frog or truck? A convolutional neural network learns to tell apart ten classes of 32×32 pixel images.",
+      "detalhe": "After 50 epochs on CPU, it got 85.6% of the 10,000 test images right. On the training set it was 94.8%: there is some overfitting, and it is documented. A study project."
+    },
+    "ticketflow": {
+      "frase": "It's going to be a ticketing system organized by department. For now there are login, profile and the tests for both; the tickets aren't there yet.",
+      "nota": "under construction"
+    },
+    "enade-engenharia-florestal-report-dashboard": {
+      "frase": "How did Forest Engineering students do in ENADE 2017, Brazil's national exam for undergraduates? The INEP microdata become a report and an interactive dashboard, broken down by time of classes, race and region."
+    },
+    "rio-hospedagem-custo-beneficio": {
+      "frase": "Which Rio neighborhood gives you the most lodging for the price? A score combines the ratings and prices of the listings, and only neighborhoods with at least 30 of them compete."
+    },
+    "digits-knn-classifier": {
+      "frase": "Eight classifiers facing the same handwritten digits. The k-NN in the title got 98.6% of the test right and lost to an SVC, with 99.4%. These are optimistic numbers: the parameters were compared on that same test set."
+    },
+    "sp500-stock-returns-analysis": {
+      "frase": "Do a stock's daily returns follow the normal curve? The script downloads the price history, runs two normality tests and writes the report."
+    },
+    "polynomial-regression-bias-variance": {
+      "frase": "A noisy sine wave and ever larger polynomials. The test error is lowest at degree 3 and blows up at 8; Ridge and Lasso contain the damage."
+    },
+    "iris-model-comparison-final-project": {
+      "frase": "Four classic models got all 45 test flowers right; the neural network was the one that wavered. A group course project with five authors."
+    },
+    "estudos-r": {
+      "frase": "Exercises that go from the first vector to multiple regression, with confidence interval simulations along the way."
+    },
+    "estudos-python-ml": {
+      "frase": "Exercises with the Iris flowers, Boston house prices and a first encounter with PySpark."
+    },
+    "hardwork-routine-simulator": {
+      "frase": "A late night of work simulated in the terminal, with procrastination and coffee in a loop. It solves nothing, but it runs without dependencies."
+    }
+  }
+}

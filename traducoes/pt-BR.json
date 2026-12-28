@@ -1,0 +1,110 @@
+{
+  "seletor": {
+    "atual": "{nome} (idioma atual)"
+  },
+  "perfil": {
+    "cargo": "Desenvolvedor full stack",
+    "frase": "Caipira por natureza, desenvolvedor por escolha.",
+    "trabalho": "Trabalho com sistemas web de ponta a ponta desde 2022. Hoje desenvolvo uma plataforma de compliance que reúne dados de várias fontes, processa tudo em segundo plano no Google Cloud e entrega dossiês e dashboards em React. Antes vieram um sistema de gestão de produto em PHP e um de manufatura em microsserviços .NET e PHP, onde também liderei tecnicamente dois times.",
+    "caminho": "Comecei do outro lado da tela, auditando inventário em um centro de distribuição. Nos estudos, vou para estatística e machine learning, em R e Python. É daí que vem boa parte dos repositórios abaixo, já que o código do trabalho não é público.",
+    "contato": "Para conversar: [LinkedIn](https://www.linkedin.com/in/diego-lima-ribeiro)"
+  },
+  "secoes": {
+    "destaques": "Projetos em destaque",
+    "projetos": "Outros projetos",
+    "estante": "Minha estante",
+    "linguagens": "Linguagens nos meus projetos públicos",
+    "deploy": "Posso dar deploy hoje?",
+    "oficina": "Dentro da oficina"
+  },
+  "temas": {
+    "web": "Web e aplicações",
+    "dados": "Dados e machine learning",
+    "estudos": "Estudos",
+    "diversao": "Por diversão"
+  },
+  "lista": {
+    "projeto": "{n} projeto",
+    "projetos": "{n} projetos",
+    "desenho": "Desenho do projeto {titulo}",
+    "mais": "Mais: ",
+    "todos": "Todos os repositórios",
+    "sem_descricao": "Ainda sem descrição."
+  },
+  "estante": {
+    "texto": "Cada projeto é um livro, do mais antigo ao mais novo. A grossura da lombada vem do tamanho do código e a textura, da linguagem. Alguns ainda estão sendo escritos.",
+    "alt": "Estante desenhada à mão, com um livro para cada projeto público"
+  },
+  "grafico": {
+    "projetos": "projetos",
+    "exercicios": "exercícios",
+    "exercicio_n": "{n} exercício",
+    "exercicios_n": "{n} exercícios",
+    "linguagem": "{nome}, {conta}",
+    "e": " e ",
+    "entre": "; ",
+    "alt": "Repositórios públicos por linguagem: {lista}",
+    "texto": "Quantidade de projetos e exercícios por linguagem. Cada pasta das coleções de estudos conta como um exercício, e um projeto pode contar em mais de uma linguagem. Mede o que está publicado aqui, não experiência."
+  },
+  "lua": {
+    "nova": "Lua nova",
+    "crescente": "Lua crescente",
+    "cheia": "Lua cheia",
+    "minguante": "Lua minguante"
+  },
+  "deploy": {
+    "linha": "<b>{resposta}</b> {porque}",
+    "nova": {
+      "resposta": "Ainda não.",
+      "porque": "Lua nova é de planejar."
+    },
+    "crescente": {
+      "resposta": "Pode.",
+      "porque": "Lua crescente é boa para feature nova."
+    },
+    "cheia": {
+      "resposta": "Pode.",
+      "porque": "Lua cheia, está no ponto."
+    },
+    "minguante": {
+      "resposta": "Só se for para apagar código.",
+      "porque": "Lua minguante é de podar."
+    },
+    "sexta": {
+      "resposta": "Não.",
+      "porque": "É sexta-feira, e não há lua que ajude."
+    }
+  },
+  "dado": {
+    "linha": "<b>d20 do dia: {n}.</b> {resposta}",
+    "alt": "Dado de vinte lados mostrando {n}",
+    "respostas": [
+      "Falha crítica. Era o ponto e vírgula.",
+      "O erro só acontece em produção.",
+      "Funciona na minha máquina.",
+      "O cache lembrou do que não devia.",
+      "Conflito no package-lock.",
+      "A documentação era de outra versão.",
+      "O teste passou, mas testava outra coisa.",
+      "Fuso horário. É sempre o fuso horário.",
+      "Reiniciar resolveu. Ninguém sabe por quê.",
+      "Empate com o linter.",
+      "Aprovado, com três comentários no review.",
+      "O log dizia exatamente o que era.",
+      "Achou o bug procurando outro.",
+      "Compilou sem nenhum aviso.",
+      "O rollback nem foi preciso.",
+      "Um índice, e a consulta voou.",
+      "Passou no code review de primeira.",
+      "Apagou mais código do que escreveu.",
+      "O deploy terminou antes do café.",
+      "Acerto crítico. Funcionou de primeira."
+    ]
+  },
+  "oficina": {
+    "alt": "Desenho de um lápis rabiscando",
+    "texto": "Este perfil também é um projeto. Cada rabisco é uma função em Python que calcula traço, tremor e hachura e grava um SVG para cada tema. A cada três horas, o GitHub Actions consulta a API do GitHub, arruma a estante, refaz o gráfico e só faz commit se algo mudou.",
+    "lua": "A fase da lua é calculada. A decisão do deploy continua sendo sua.",
+    "link": "Conheça a oficina"
+  }
+}

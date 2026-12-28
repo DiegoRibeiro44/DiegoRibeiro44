@@ -14,19 +14,33 @@ def _textura(f, pts, ling, ang=0, folga=1.5):
     f.hachura(pts, a + ang, passo, 1.7, folga=folga)
 
 
-def linguagens(conta):
-    """Barras horizontais: em quantos projetos cada linguagem aparece."""
+def linguagens(conta, legenda=("projetos", "exercícios")):
+    """Barras horizontais: (linguagem, projetos, exercícios). Projeto tem a textura da linguagem; exercício fica só no contorno."""
     n = len(conta)
-    f = Folha(350, 30 * n + 8, 301)
-    maior = max(v for _, v in conta)
+    f = Folha(350, 30 * n + 38, 301)
+    maior = max(p + e for _, p, e in conta)
     f.traco([(92, 3), (92, 30 * n + 5)], 2.2, 1)
-    for i, (l, v) in enumerate(conta):
-        y, w = 8 + 30 * i, max(5, 168 * v / maior)
-        r = [(92, y), (92 + w, y), (92 + w, y + 17), (92, y + 17)]
-        f.traco([r[0], r[1], r[2], r[3]], 2.2, amp=.5)
-        _textura(f, r, l)
+    for i, (l, p, e) in enumerate(conta):
+        y, x = 8 + 30 * i, 92
+        for v, cheia in ((p, True), (e, False)):
+            if not v:
+                continue
+            w = max(5, 205 * v / maior)
+            r = [(x, y), (x + w, y), (x + w, y + 17), (x, y + 17)]
+            f.traco(r, 2.2, 0 if cheia else 1, amp=.5)
+            if cheia:
+                _textura(f, r, l)
+            x += w + 3
         f.texto(84, y + 14, l, 16, ancora="end")
-        f.texto(92 + w + 8, y + 14, f"{v} projetos" if i == 0 else str(v), 16)
+        f.texto(x + 6, y + 14, str(p + e), 16)
+    y = 30 * n + 18
+    for x, nome, cheia in ((92, legenda[0], True), (176, legenda[1], False)):
+        r = [(x, y), (x + 15, y), (x + 15, y + 12), (x, y + 12), (x, y)]
+        f.traco(r, 1.8, 0 if cheia else 1, amp=.3)
+        if cheia:
+            _textura(f, r, "", folga=1)
+        escreve = f.texto if max(nome) < "\u2e80" else f.contorno  # a Patrick Hand não tem ideogramas
+        escreve(x + 21, y + 11, nome, 14, tom=1)
     return f
 
 

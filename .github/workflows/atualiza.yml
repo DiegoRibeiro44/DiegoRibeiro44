@@ -15,12 +15,23 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r oficina/requirements.txt
-      - run: python scripts/atualiza.py
+      - run: python scripts/atualiza.py --guarda "$RUNNER_TEMP/coleta.json"
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - id: textos
+        run: echo "falta=$(python scripts/traduz.py --falta)" >> "$GITHUB_OUTPUT"
+      - name: traduz os textos novos # só quando há algum; se falhar, as páginas de cima já estão prontas
+        if: steps.textos.outputs.falta == 'sim'
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          pip install --only-binary :all: -r scripts/requirements-traducao.txt
+          python scripts/traduz.py
+          python scripts/atualiza.py --usa "$RUNNER_TEMP/coleta.json"
       - run: |
-          git diff --quiet && exit 0
+          git add README.md idiomas rabiscos traducoes/automaticas.json traducoes/pendentes.json
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Atualiza projetos"
+          git commit -m "Atualiza projetos"
           git push

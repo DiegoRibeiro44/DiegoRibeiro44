@@ -1,13 +1,16 @@
 """Uma caneta sobre papel: traço trêmulo, hachura e oclusão. Gera SVG de linha."""
 import html
+import json
 import math
 import random
+from functools import lru_cache
 from pathlib import Path
 
 from shapely import affinity
 from shapely.geometry import LineString, MultiLineString, Polygon
 
 FONTE = Path(__file__).parent / "fonte" / "patrick-hand.b64"
+LETREIRO = FONTE.with_name("letreiro.json")  # letras já em contorno, feitas por recorta.py
 TINTA = {"claro": ("#2f343b", "#8a9099"), "escuro": ("#d0d7de", "#7d8590")}
 
 
@@ -42,9 +45,19 @@ def espelha(pts, eixo):
     return [(2 * eixo - x, y) for x, y in pts]
 
 
+@lru_cache
+def letreiro():
+    """{letra: [avanço, contorno]}, em milésimos do tamanho."""
+    return json.loads(LETREIRO.read_text(encoding="utf-8"))
+
+
+def largura(s, tam):
+    return sum(letreiro()[c][0] for c in s) * tam / 1000
+
+
 class Folha:
     def __init__(self, w=200, h=200, semente=1):
-        self.w, self.h, self.r, self.it, self.css, self.tx = w, h, random.Random(semente), [], "", []
+        self.w, self.h, self.r, self.it, self.css, self.tx, self.ct = w, h, random.Random(semente), [], "", [], []
 
     def treme(self, pts, amp):
         g = LineString(pts)
@@ -105,6 +118,14 @@ class Folha:
     def texto(self, x, y, s, tam=15, rot=0, tom=0, ancora="start"):
         self.tx.append((x, y, s, tam, rot, tom, ancora))
 
+    def contorno(self, x, y, s, tam=15, tom=0):
+        """Texto como desenho, sem fonte dentro do SVG. É o único jeito para o que a Patrick Hand não tem, como o chinês."""
+        for c in s:
+            avanco, d = letreiro()[c]
+            if d:
+                self.ct.append((x, y, tam, tom, d))
+            x += avanco * tam / 1000
+
     def cola(self, o, x, y, esc=1, rot=0, trava=True):
         """Põe outra folha aqui, com o centro em (x, y). O traço mantém a grossura se trava."""
         for g, w, t, cl in o.it:
@@ -134,6 +155,8 @@ class Folha:
                 g = f' transform="rotate({rot:g} {x * 10:.0f} {y * 10:.0f})"' if rot else ""
                 corpo.append(f'<text x="{x * 10:.0f}" y="{y * 10:.0f}" font-size="{tam * 10:.0f}" fill="{cor[tom]}" text-anchor="{ancora}"{g}>'
                              f"{html.escape(s)}</text>")
+        for x, y, tam, tom, d in self.ct:
+            corpo.append(f'<path transform="translate({x * 10:.0f} {y * 10:.0f}) scale({tam / 100:g})" fill="{cor[tom]}" d="{d}"/>')
         lw = largura or self.w
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{lw:g}" height="{lw * self.h / self.w:.0f}" '
                 f'viewBox="0 0 {self.w * 10:g} {self.h * 10:g}" fill="none" stroke-linecap="round" stroke-linejoin="round">'

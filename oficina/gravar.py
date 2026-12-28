@@ -5,6 +5,9 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 import desenhos
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "scripts"))
+from i18n import IDIOMAS, PADRAO
+
 FORA = Path(__file__).resolve().parent.parent / "rabiscos"
 FORA.mkdir(exist_ok=True)
 for tema in ("claro", "escuro"):
@@ -15,3 +18,7 @@ for tema in ("claro", "escuro"):
         grava(f"d20-{n}", desenhos.d20(n))
     for nome in ("nova", "crescente", "cheia", "minguante"):
         grava(f"lua-{nome}", desenhos.lua(nome, tema))
+    for k, (codigo, i) in enumerate(IDIOMAS.items()):  # as placas saem no tamanho em que foram desenhadas
+        for sufixo, ativa in (("", False), ("-ativo", True)):
+            f = desenhos.placa(i.nome, ativa, codigo == PADRAO, 131 + k)
+            (FORA / f"idioma-{i.curto}{sufixo}-{tema}.svg").write_text(f.svg(tema, dur=1.2), encoding="utf-8")

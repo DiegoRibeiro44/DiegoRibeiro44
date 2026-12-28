@@ -1,0 +1,155 @@
+{
+  "seletor": {
+    "atual": "{nome} (idioma actual)"
+  },
+  "perfil": {
+    "cargo": "Desarrollador full stack",
+    "frase": "De campo por naturaleza, desarrollador por elección.",
+    "trabalho": "Trabajo con sistemas web de punta a punta desde 2022. Hoy desarrollo una plataforma de compliance que reúne datos de varias fuentes, procesa todo en segundo plano en Google Cloud y entrega expedientes y dashboards en React. Antes vinieron un sistema de gestión de producto en PHP y uno de manufactura con microservicios en .NET y PHP, donde también fui líder técnico de dos equipos.",
+    "caminho": "Empecé del otro lado de la pantalla, auditando inventario en un centro de distribución. En los estudios me inclino por la estadística y el machine learning, en R y Python. De ahí viene buena parte de los repositorios de abajo, ya que el código del trabajo no es público.",
+    "contato": "Para conversar: [LinkedIn](https://www.linkedin.com/in/diego-lima-ribeiro)"
+  },
+  "secoes": {
+    "destaques": "Proyectos destacados",
+    "projetos": "Otros proyectos",
+    "estante": "Mi estante",
+    "linguagens": "Lenguajes en mis proyectos públicos",
+    "deploy": "¿Puedo hacer deploy hoy?",
+    "oficina": "Dentro del taller"
+  },
+  "temas": {
+    "web": "Web y aplicaciones",
+    "dados": "Datos y machine learning",
+    "estudos": "Estudios",
+    "diversao": "Por diversión"
+  },
+  "lista": {
+    "projeto": "{n} proyecto",
+    "projetos": "{n} proyectos",
+    "desenho": "Dibujo del proyecto {titulo}",
+    "mais": "Más: ",
+    "todos": "Todos los repositorios",
+    "sem_descricao": "Aún sin descripción."
+  },
+  "estante": {
+    "texto": "Cada proyecto es un libro, del más antiguo al más nuevo. El grosor del lomo viene del tamaño del código, y la textura, del lenguaje. Algunos todavía se están escribiendo.",
+    "alt": "Estante dibujado a mano, con un libro por cada proyecto público"
+  },
+  "grafico": {
+    "projetos": "proyectos",
+    "exercicios": "ejercicios",
+    "exercicio_n": "{n} ejercicio",
+    "exercicios_n": "{n} ejercicios",
+    "linguagem": "{nome}, {conta}",
+    "e": " y ",
+    "entre": "; ",
+    "alt": "Repositorios públicos por lenguaje: {lista}",
+    "texto": "Cantidad de proyectos y ejercicios por lenguaje. Cada carpeta de las colecciones de estudio cuenta como un ejercicio, y un proyecto puede contar en más de un lenguaje. Mide lo que está publicado aquí, no la experiencia."
+  },
+  "lua": {
+    "nova": "Luna nueva",
+    "crescente": "Luna creciente",
+    "cheia": "Luna llena",
+    "minguante": "Luna menguante"
+  },
+  "deploy": {
+    "linha": "<b>{resposta}</b> {porque}",
+    "nova": {
+      "resposta": "Todavía no.",
+      "porque": "La luna nueva es para planear."
+    },
+    "crescente": {
+      "resposta": "Adelante.",
+      "porque": "La luna creciente es buena para features nuevas."
+    },
+    "cheia": {
+      "resposta": "Adelante.",
+      "porque": "Luna llena, está en su punto."
+    },
+    "minguante": {
+      "resposta": "Solo si es para borrar código.",
+      "porque": "La luna menguante es para podar."
+    },
+    "sexta": {
+      "resposta": "No.",
+      "porque": "Es viernes, y no hay luna que ayude."
+    }
+  },
+  "dado": {
+    "linha": "<b>d20 del día: {n}.</b> {resposta}",
+    "alt": "Dado de veinte caras que muestra {n}",
+    "respostas": [
+      "Fallo crítico. Era el punto y coma.",
+      "El error solo ocurre en producción.",
+      "En mi máquina funciona.",
+      "La caché recordó lo que no debía.",
+      "Conflicto en el package-lock.",
+      "La documentación era de otra versión.",
+      "La prueba pasó, pero probaba otra cosa.",
+      "La zona horaria. Siempre es la zona horaria.",
+      "Se arregló al reiniciar. Nadie sabe por qué.",
+      "Empate con el linter.",
+      "Aprobado, con tres comentarios en la revisión.",
+      "El log decía exactamente qué era.",
+      "Encontró el bug buscando otro.",
+      "Compiló sin una sola advertencia.",
+      "Ni hizo falta el rollback.",
+      "Un índice, y la consulta voló.",
+      "Pasó el code review a la primera.",
+      "Borró más código del que escribió.",
+      "El deploy terminó antes que el café.",
+      "Golpe crítico. Funcionó a la primera."
+    ]
+  },
+  "oficina": {
+    "alt": "Dibujo de un lápiz garabateando",
+    "texto": "Este perfil también es un proyecto. Cada garabato es una función en Python que calcula trazo, temblor y sombreado y guarda un SVG para cada tema. Cada tres horas, GitHub Actions consulta la API de GitHub, ordena el estante, rehace el gráfico y solo hace commit si algo cambió.",
+    "lua": "La fase de la luna se calcula. La decisión del deploy sigue siendo tuya.",
+    "link": "Conoce el taller (en portugués)"
+  },
+  "projetos": {
+    "Zeeway": {
+      "frase": "¿Qué debe hacer primero el equipo de producto? Cada pedido recibe notas de impacto y urgencia, y la lista se ordena por prioridad, con filtros, estado y resumen.",
+      "detalhe": "La prioridad no se guarda: la API la calcula y ordena en SQL, así que cambiar la fórmula no exige migrar datos. Con pruebas y Docker Compose; nació de un desafío técnico."
+    },
+    "brazilian-ecommerce-data-mining": {
+      "frase": "Ocho tablas reales de un marketplace se convierten en una sola base. De ella salen los productos comprados juntos, el sentimiento de las reseñas y una estimación del costo de envío.",
+      "detalhe": "Cada modelo se compara con una predicción ingenua. En el conjunto de prueba, el clasificador de sentimiento llega a 0,900 de macro F1; responder siempre la clase más común daría 0,415."
+    },
+    "cifar10-cnn-classifier": {
+      "frase": "¿Avión, rana o camión? Una red neuronal convolucional aprende a separar diez clases de imágenes de 32×32 píxeles.",
+      "detalhe": "Tras 50 épocas en CPU, acertó el 85,6% de las 10 mil imágenes de prueba. En el entrenamiento fue el 94,8%: hay algo de sobreajuste, y está documentado. Proyecto de estudio."
+    },
+    "ticketflow": {
+      "frase": "Va a ser un sistema de tickets organizado por departamentos. Por ahora existen el login, el perfil y las pruebas de ambos; los tickets todavía no.",
+      "nota": "en construcción"
+    },
+    "enade-engenharia-florestal-report-dashboard": {
+      "frase": "¿Cómo les fue a los estudiantes de Ingeniería Forestal en el ENADE 2017, el examen nacional universitario de Brasil? Los microdatos del INEP se convierten en un informe y un dashboard interactivo, con cortes por turno, raza y región."
+    },
+    "rio-hospedagem-custo-beneficio": {
+      "frase": "¿Qué barrio de Río ofrece más alojamiento por el precio? Un puntaje cruza la calificación y el precio de los anuncios, y solo compiten los barrios con al menos 30 de ellos."
+    },
+    "digits-knn-classifier": {
+      "frase": "Ocho clasificadores ante los mismos dígitos manuscritos. El k-NN del título acertó el 98,6% de la prueba y perdió contra un SVC, con el 99,4%. Son números optimistas: los parámetros se compararon en esa misma prueba."
+    },
+    "sp500-stock-returns-analysis": {
+      "frase": "¿Los retornos diarios de una acción siguen la curva normal? El script descarga la serie histórica, aplica dos pruebas de normalidad y escribe el informe."
+    },
+    "polynomial-regression-bias-variance": {
+      "frase": "Un seno con ruido y polinomios cada vez más grandes. El error de prueba es menor en el grado 3 y explota en el 8; Ridge y Lasso contienen el estrago."
+    },
+    "iris-model-comparison-final-project": {
+      "frase": "Cuatro modelos clásicos acertaron las 45 flores de la prueba; la red neuronal fue la que osciló. Trabajo de curso en grupo, con cinco autores."
+    },
+    "estudos-r": {
+      "frase": "Ejercicios que van del primer vector a la regresión múltiple, con simulaciones de intervalos de confianza en el camino."
+    },
+    "estudos-python-ml": {
+      "frase": "Ejercicios con las flores de Iris, los precios de casas de Boston y un primer contacto con PySpark."
+    },
+    "hardwork-routine-simulator": {
+      "frase": "Una madrugada de trabajo simulada en la terminal, con procrastinación y café en bucle. No resuelve nada, pero corre sin dependencias."
+    }
+  }
+}

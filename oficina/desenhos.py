@@ -4,7 +4,7 @@ import math
 from shapely.geometry import Point, Polygon
 from shapely.ops import unary_union
 
-from caneta import Folha, curva, elipse, espelha
+from caneta import Folha, curva, elipse, espelha, largura
 
 VAPOR = (".vapor{stroke-dasharray:none;animation:v 4s ease-in-out infinite}"
          "@keyframes v{0%,to{transform:translate(0,30px);opacity:.25}50%{transform:translate(12px,-40px);opacity:1}}")
@@ -523,6 +523,45 @@ def iris():
     return f
 
 
+def lapis():
+    """Um lápis no meio do próprio rabisco."""
+    f = Folha(semente=113)
+    a = math.radians(-52)
+    T = lambda u, v: (84 + u * math.cos(a) - v * math.sin(a), 146 + u * math.sin(a) + v * math.cos(a))
+    f.traco(curva([(14, 150), (26, 128), (36, 152), (48, 128), (58, 154), (70, 134), (84, 146)]), 2.8, amp=.4)
+    f.traco([(12, 172), (150, 173)], 2, 1)
+    f.solido([T(0, 0), T(26, -11), T(132, -11), T(132, 11), T(26, 11)], 3.4, amp=.5)
+    f.traco(curva([T(26, -11), T(21, -6), T(27, 0), T(21, 6), T(26, 11)]), 2, amp=.2)
+    f.hachura([T(0, 0), T(9, -4), T(9, 4)], 0, 2, 2, folga=0)
+    f.traco([T(28, -3), T(110, -3)], 1.7, 1)
+    f.hachura([T(28, 3), T(112, 3), T(112, 11), T(28, 11)], 8, 4.5, 1.7, folga=1)
+    f.traco([T(112, -11), T(112, 11)], 2.4); f.traco([T(118, -11), T(118, 11)], 2.4)
+    return f
+
+
+def placa(nome, ativa=False, volta=False, semente=131):
+    """Placa de estrada de terra com o nome de um idioma. volta: a ponta fica para a esquerda, no caminho de casa."""
+    t = 19 if max(nome) < "\u2e80" else 17
+    letras = largura(nome, t)
+    w = letras + 46
+    f = Folha(w, 40, semente)
+    L = (lambda *p: espelha(p, w / 2)) if volta else (lambda *p: list(p))
+    j = f.r.uniform
+    f.solido(L((4, 6 + j(-1, 1)), (w * .45, 5 + j(-1, 1)), (w - 15, 5 + j(-1, 1)), (w - 4, 20 + j(-2, 2)), (w - 16, 35 + j(-1, 1)), (w * .5, 34 + j(-1, 1)),
+               (5, 35 + j(-1, 1)), (3, 27), (6.5, 23), (4, 18)), 2.7 if ativa else 1.9, amp=.45)
+    for a, b, y in ((.12, .46, 9.5), (.56, .8, 9), (.2, .36, 31.5), (.5, .84, 31)):  # veios, longe das letras
+        if not (ativa and y > 20):
+            f.traco(L((w * a, y), (w * (a + b) / 2, y + j(-.8, .8)), (w * b, y)), 1, 1, amp=.35)
+    for y in (13, 27):
+        f.ponto(*L((11, y))[0], 1.1)
+    f.hachura(L((w - 18, 7), (w - 14, 7), (w - 6, 20), (w - 15, 33), (w - 19, 33), (w - 11, 20)), 62, 3 if ativa else 4.2, 1.2, 0 if ativa else 1, folga=.4)
+    x = (w - letras) / 2 + (1 if volta else -1)
+    f.contorno(x, 25.5, nome, t)
+    if ativa:
+        f.traco(curva([(x - 1, 30.5), (x + letras * .3, 29.6), (x + letras * .7, 31), (x + letras + 2, 29.8)]), 1.8, amp=.4)
+    return f
+
+
 def lua(nome, tema):
     f = Folha(semente=107)
     o = elipse(100, 100, 76)
@@ -552,4 +591,4 @@ def lua(nome, tema):
 # desenho próprio de cada projeto, e o sorteio dos que ainda vão nascer
 TODOS = dict(navio=navio, livros=livros, cobra=cobra, bilhete=bilhete, montanhas=montanhas, bondinho=bondinho, lagartixa=lagartixa, caneca=caneca,
              pixels=pixels, caixa=caixa, podio=podio, arvore=arvore, iris=iris, chapeu=chapeu, labirinto=labirinto, violao=violao, espada=espada,
-             orbe=orbe, folha=folha, esse=esse)
+             orbe=orbe, folha=folha, esse=esse, lapis=lapis)

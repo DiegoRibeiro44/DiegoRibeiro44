@@ -1,4 +1,9 @@
-"""Refaz no README a lista de projetos, os desenhos que dependem dela, a lua e o dado do dia."""
+"""Refaz a página do perfil em cada idioma: a lista de projetos, os desenhos que dependem dela, a lua e o dado do dia.
+
+A coleta, a lua e o dado saem uma vez só, e as quatro páginas usam o mesmo resultado. O desenho da página está em
+traducoes/modelo.md, e os textos, em traducoes/ (i18n.py).
+"""
+import argparse
 import html
 import json
 import math
@@ -8,71 +13,33 @@ import re
 import sys
 import zlib
 from datetime import datetime, timedelta, timezone
+from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+
+import i18n
+from curadoria import DESTAQUES, PROJETOS
+from i18n import IDIOMAS, PADRAO, grava, recurso, texto
 
 RAIZ = Path(__file__).resolve().parent.parent
 USUARIO = "DiegoRibeiro44"
 BRASILIA = timezone(timedelta(hours=-3))
 LIMITE = 10  # por tema, com desenho; os demais entram só com o nome
-MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
 
-# Desenho de cada projeto. Quem não está aqui ganha um do sorteio.
-DESENHO = {
-    "Zeeway": "podio",
-    "brazilian-ecommerce-data-mining": "caixa",
-    "cifar10-cnn-classifier": "navio",
-    "digits-knn-classifier": "pixels",
-    "enade-engenharia-florestal-report-dashboard": "arvore",
-    "estudos-python-ml": "cobra",
-    "estudos-r": "livros",
-    "hardwork-routine-simulator": "caneca",
-    "iris-model-comparison-final-project": "iris",
-    "polynomial-regression-bias-variance": "lagartixa",
-    "rio-hospedagem-custo-beneficio": "bondinho",
-    "sp500-stock-returns-analysis": "montanhas",
-    "ticketflow": "bilhete",
-}
+# Quem não tem desenho em curadoria.py ganha um destes.
 SORTEIO = ["espada", "orbe", "labirinto", "folha", "chapeu", "esse", "violao"]
 
-# O tema sai da linguagem principal. Um tópico no repositório do GitHub (web, dados, estudos) vale mais.
-TEMAS = {"Web e aplicações": {"web", "app", "aplicacao"}, "Dados e IA": {"dados", "data", "ia"}, "Estudos": {"estudos"}}
+# O tema sai da linguagem principal. Um tópico no repositório do GitHub (web, dados, estudos) vale mais, e o curadoria.py, mais ainda.
+TEMAS = {"Web e aplicações": {"web", "app", "aplicacao"}, "Dados e machine learning": {"dados", "data", "ia"}, "Estudos": {"estudos"},
+         "Por diversão": {"diversao", "humor"}}
+CHAVE_TEMA = dict(zip(TEMAS, ("web", "dados", "estudos", "diversao")))  # em traducoes/, "temas"
 
 # Marcação e configuração não contam como linguagem do projeto.
 FORA = {"HTML", "CSS", "SCSS", "Blade", "Dockerfile", "Shell", "Makefile", "Batchfile"}
 JUNTA = {"Jupyter Notebook": "Python"}
 
 FASES = ["nova", "crescente", "cheia", "minguante"]
-DEPLOY = {
-    "nova": "<b>Ainda não.</b> Lua nova é de planejar.",
-    "crescente": "<b>Pode.</b> Lua crescente é boa para feature nova.",
-    "cheia": "<b>Pode.</b> Lua cheia, está no ponto.",
-    "minguante": "<b>Só se for para apagar código.</b> Lua minguante é de podar.",
-}
-D20 = [
-    "Falha crítica. Era o ponto e vírgula.",
-    "O erro só acontece em produção.",
-    "Funciona na minha máquina.",
-    "O cache lembrou do que não devia.",
-    "Conflito no package-lock.",
-    "A documentação era de outra versão.",
-    "O teste passou, mas testava outra coisa.",
-    "Fuso horário. É sempre o fuso horário.",
-    "Reiniciar resolveu. Ninguém sabe por quê.",
-    "Empate com o linter.",
-    "Aprovado, com três comentários no review.",
-    "O log dizia exatamente o que era.",
-    "Achou o bug procurando outro.",
-    "Compilou sem nenhum aviso.",
-    "O rollback nem foi preciso.",
-    "Um índice, e a consulta voou.",
-    "Passou no code review de primeira.",
-    "Apagou mais código do que escreveu.",
-    "O deploy terminou antes do café.",
-    "Acerto crítico. Funcionou de primeira.",
-]
-SEXTA = "<b>Não.</b> É sexta-feira, e não há lua que ajude."
 
 
 def instante(k):
@@ -144,7 +111,8 @@ def resume(texto):
 
 
 def titulo_e_resumo(repo, md):
-    """Nome e primeira frase do README do projeto. A descrição do GitHub, se houver, vale mais."""
+    """O texto do curadoria.py; na falta dele, a descrição do GitHub; na falta dela, a primeira frase do README."""
+    nosso = PROJETOS.get(repo["name"], {})
     md = re.sub(r"```.*?```|<!--.*?-->", "", md, flags=re.S)
     m = re.search(r"^#\s+(.+)$", md, re.M)
     titulo = limpa(m[1]) if m else ""
@@ -156,7 +124,7 @@ def titulo_e_resumo(repo, md):
         b = limpa(" ".join(linhas))
         if len(b) > 20 and not re.match(r"\||[-*+] |\d+[.)] ", linhas[0]):
             frase = b
-    return titulo or repo["name"], resume(limpa(frase))
+    return nosso.get("titulo") or titulo or repo["name"], nosso.get("frase") or resume(limpa(frase)) or texto("lista.sem_descricao")
 
 
 def linguagens(repo):
@@ -186,7 +154,10 @@ def lista_repos():
             pastas = {i["name"] for i in api(f"repos/{USUARIO}/{r['name']}/contents/") if i["type"] == "dir" and i["name"][0] != "."}
             r["_pastas"] = len(pastas)
             dentro |= pastas
-    return sorted((r for r in repos if r["name"] not in dentro), key=lambda r: r["pushed_at"], reverse=True)
+    # primeiro a ordem do curadoria.py; depois os que ele não conhece, do mais novo ao mais antigo
+    ordem = {n: i for i, n in enumerate(PROJETOS)}
+    novos = sorted((r for r in repos if r["name"] not in dentro), key=lambda r: r["created_at"], reverse=True)
+    return sorted(novos, key=lambda r: ordem.get(r["name"], len(ordem)))
 
 
 def sorteia(repos):
@@ -194,56 +165,41 @@ def sorteia(repos):
     d, livres = {}, list(SORTEIO)
     for r in sorted(repos, key=lambda r: r["created_at"]):
         n = r["name"]
-        if n in DESENHO:
-            d[n] = DESENHO[n]
+        nosso = PROJETOS.get(n, {}).get("desenho")
+        if nosso and (RAIZ / "rabiscos" / f"{nosso}-claro.svg").exists():
+            d[n] = nosso
             continue
         livres = livres or list(SORTEIO)
         d[n] = livres.pop(zlib.crc32(n.encode()) % len(livres))
     return d
 
 
-def figura(nome):
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/{nome}-escuro.svg">'
-            f'<img src="rabiscos/{nome}-claro.svg" width="84" align="left" alt=""></picture>')
+def figura(nome, alt="", larg=84, idioma=PADRAO):
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{recurso(f"rabiscos/{nome}-escuro.svg", idioma)}">'
+            f'<img src="{recurso(f"rabiscos/{nome}-claro.svg", idioma)}" width="{larg}" align="left" alt="{html.escape(alt)}"></picture>')
 
 
-def dia(d, hoje):
-    return f"{d.day} {MESES[d.month - 1]}" + (f" {d.year}" if d.year != hoje.year else "")
-
-
-def hora(t):
-    return datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(BRASILIA)
+def seletor(idioma):
+    """Uma placa por idioma, cada uma com o seu link. O nome fica sempre na própria língua."""
+    placas = []
+    for i, dados in IDIOMAS.items():
+        nome = f"idioma-{dados.curto}" + "-ativo" * (i == idioma)
+        alt = texto("seletor.atual", idioma, nome=dados.nome) if i == idioma else dados.nome
+        placas.append(f'<a href="{dados.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="{recurso(f"rabiscos/{nome}-escuro.svg", idioma)}">'
+                      f'<img src="{recurso(f"rabiscos/{nome}-claro.svg", idioma)}" height="34" alt="{html.escape(alt)}"></picture></a>')
+    return "<p>\n" + "&nbsp;\n".join(placas) + "\n</p>"
 
 
 def tema(repo, ling):
+    nosso = PROJETOS.get(repo["name"], {}).get("tema")
+    if nosso in TEMAS:
+        return nosso
     for nome, topicos in TEMAS.items():
         if topicos & set(repo.get("topics") or []):
             return nome
     if repo["name"].startswith("estudos-"):
         return "Estudos"
-    return "Dados e IA" if ling and ling[0] in ("Python", "R") else "Web e aplicações"
-
-
-def ultimo_commit(repos, hoje):
-    """O commit mais novo, sem contar merge e robô. Basta olhar os três repositórios mexidos por último."""
-    achados = []
-    for r in repos[:3]:
-        try:
-            commits = api(f"repos/{USUARIO}/{r['name']}/commits?per_page=10")
-        except HTTPError as e:
-            if e.code == 409:  # repositório sem nenhum commit
-                continue
-            raise
-        for c in commits:
-            if len(c["parents"]) < 2 and "[bot]" not in c["commit"]["author"]["name"]:
-                achados.append((hora(c["commit"]["committer"]["date"]), c["html_url"], c["commit"]["message"].splitlines()[0], r["_titulo"]))
-                break
-    if not achados:
-        return ""
-    d, url, msg, titulo = max(achados)
-    msg = msg if len(msg) <= 80 else msg[:80].rsplit(" ", 1)[0] + "…"
-    return (f'<p><sub>Último commit: <a href="{html.escape(url)}">{html.escape(msg)}</a> em {html.escape(titulo)}, '
-            f'{dia(d, hoje).replace(" ", "&nbsp;")}</sub></p>')
+    return "Dados e machine learning" if ling and ling[0] in ("Python", "R") else "Web e aplicações"
 
 
 def coleta():
@@ -260,82 +216,198 @@ def coleta():
     return [r for r in repos if not r["_vazio"]]  # recém-criado e sem nada ainda não entra
 
 
-def entrada(r, hoje):
-    pe = " · ".join(filter(None, [", ".join(r["_ling"]), dia(hora(r["pushed_at"]), hoje)])).replace(" ", "&nbsp;")
-    url = html.escape(r["html_url"])
-    return (f'<p><a href="{url}">{figura(r["_desenho"])}</a>\n<b><a href="{url}">{html.escape(r["_titulo"])}</a></b> <sub>&nbsp;{pe}</sub><br>\n'
-            f'{html.escape(r["_frase"], quote=False)}<br clear="left"></p>')
+def textos_do(r):
+    """O que há para traduzir em um projeto: (campo, texto, idioma de origem). Os textos do curadoria.py são sempre em português."""
+    nosso = PROJETOS.get(r["name"], {})
+    out = [(c, nosso[c], PADRAO) for c in i18n.CAMPOS if nosso.get(c)]
+    if not nosso.get("frase") and r["_frase"] != texto("lista.sem_descricao"):
+        out.append(("frase", r["_frase"], nosso.get("idioma") or i18n.detecta(r["_frase"])))
+    return out
 
 
-def projetos(repos, hoje):
-    out = [ultimo_commit(repos, hoje)]
+def no_idioma(r, idioma):
+    """{campo: texto} do projeto já no idioma da página."""
+    t = {c: i18n.do_projeto(r["name"], c, original, origem, idioma) for c, original, origem in textos_do(r)}
+    return {"frase": texto("lista.sem_descricao", idioma)} | t
+
+
+def pe(r, idioma=PADRAO):
+    partes = [", ".join(PROJETOS.get(r["name"], {}).get("tecnologias") or r["_ling"]), no_idioma(r, idioma).get("nota")]
+    return html.escape(" · ".join(filter(None, partes)), quote=False)
+
+
+def entrada(r, idioma=PADRAO):
+    url, titulo = html.escape(r["html_url"]), html.escape(r["_titulo"], quote=False)
+    desenho = figura(r["_desenho"], texto("lista.desenho", idioma, titulo=r["_titulo"]), idioma=idioma)
+    return (f'<p><a href="{url}">{desenho}</a>\n<b><a href="{url}">{titulo}</a></b> <sub>&nbsp;{pe(r, idioma)}</sub><br>\n'
+            f'{html.escape(no_idioma(r, idioma)["frase"], quote=False)}<br clear="left"></p>')
+
+
+def destaque(r, idioma=PADRAO):
+    """Como a entrada comum, com título de verdade, desenho maior e o detalhe."""
+    url, titulo, t = html.escape(r["html_url"]), html.escape(r["_titulo"], quote=False), no_idioma(r, idioma)
+    corpo = "<br>\n".join(html.escape(t[c], quote=False) for c in ("frase", "detalhe") if t.get(c))
+    desenho = figura(r["_desenho"], texto("lista.desenho", idioma, titulo=r["_titulo"]), 132, idioma)
+    return (f'<h4><a href="{url}">{titulo}</a></h4>\n\n'
+            f'<p><a href="{url}">{desenho}</a>\n<sub>{pe(r, idioma)}</sub><br>\n{corpo}<br clear="left"></p>')
+
+
+def separa(repos):
+    """Destaques na ordem do curadoria.py e todos os outros. Destaque que sumiu ou mudou de nome é só pulado."""
+    por_nome = {r["name"]: r for r in repos}
+    for n in DESTAQUES:
+        if n not in por_nome:
+            print("destaque não encontrado:", n, file=sys.stderr)
+    nomes = [n for n in dict.fromkeys(DESTAQUES) if n in por_nome]
+    return [por_nome[n] for n in nomes], [r for r in repos if r["name"] not in nomes]
+
+
+def projetos(repos, idioma=PADRAO):
+    """Os que não são destaque, em uma gaveta por tema. Tema sem projeto não aparece."""
+    out = []
     for nome in TEMAS:
         do_tema = [r for r in repos if r["_tema"] == nome]
-        if do_tema:
-            out.append(f"#### {nome}")
-            out += [entrada(r, hoje) for r in do_tema[:LIMITE]]
+        if not do_tema:
+            continue
+        n = len(do_tema)
+        conta = texto("lista.projetos" if n > 1 else "lista.projeto", idioma, n=n)
+        out.append(f'<details>\n<summary><b>{texto("temas." + CHAVE_TEMA[nome], idioma)}</b> · {conta}</summary>\n<br>')
+        out += [entrada(r, idioma) for r in do_tema[:LIMITE]]
         if do_tema[LIMITE:]:
-            out.append("<p>Mais: " + " · ".join(f'<a href="{html.escape(r["html_url"])}">{html.escape(r["_titulo"])}</a>' for r in do_tema[LIMITE:]) + "</p>")
-    return "\n\n".join(filter(None, out))
+            out.append("<p>" + texto("lista.mais", idioma) + " · ".join(f'<a href="{html.escape(r["html_url"])}">{html.escape(r["_titulo"], quote=False)}</a>' for r in do_tema[LIMITE:]) + "</p>")
+        out.append("</details>")
+    return "\n\n".join(out)
 
 
 def conta_linguagens(repos):
-    """Em quantos projetos cada linguagem aparece. Numa coleção, cada pasta é um projeto."""
+    """(linguagem, projetos, exercícios). Exercício é cada pasta de uma coleção estudos-*, na linguagem principal dela."""
     c = {}
     for r in repos:
         for l in r["_ling"][:1] if r["_pastas"] else r["_ling"]:
-            c[l] = c.get(l, 0) + max(1, r["_pastas"])
-    return sorted(c.items(), key=lambda x: (-x[1], x[0]))[:6]
+            p, e = c.get(l, (0, 0))
+            c[l] = (p, e + r["_pastas"]) if r["_pastas"] else (p + 1, e)
+    return sorted(((l, p, e) for l, (p, e) in c.items()), key=lambda x: (-x[1] - x[2], x[0]))[:6]
 
 
-def desenha(repos):
-    """Gráfico e estante. Precisa do shapely; sem ele, ficam os desenhos anteriores."""
+def desenha(repos, idiomas):
+    """Gráfico e estante. Precisa do shapely; sem ele, ficam os desenhos anteriores. Diz se desenhou."""
     sys.path.insert(0, str(RAIZ / "oficina"))
     sys.dont_write_bytecode = True
     try:
         import vivos
     except ImportError as e:
         print("desenhos não atualizados:", e, file=sys.stderr)
-        return
+        return False
     conta = conta_linguagens(repos)
     livros = [(r["_titulo"], (r["_ling"] or [""])[0], r["_bytes"]) for r in sorted(repos, key=lambda r: r["created_at"])]
+    prontos = {}  # grava só depois que todos saíram, para não misturar desenho novo com velho
     for t in ("claro", "escuro"):
-        for nome, f, dur in (("linguagens", vivos.linguagens(conta), 3), ("estante", vivos.estante(livros, 840), 6),
-                             ("estante-estreita", vivos.estante(livros, 340), 6)):
-            (RAIZ / "rabiscos" / f"{nome}-{t}.svg").write_text(f.svg(t, dur=dur), encoding="utf-8")
+        graficos = [(arquivo_grafico(i), vivos.linguagens(conta, (texto("grafico.projetos", i), texto("grafico.exercicios", i))), 3) for i in idiomas]
+        for nome, f, dur in (*graficos, ("estante", vivos.estante(livros, 840), 6), ("estante-estreita", vivos.estante(livros, 340), 6)):
+            prontos[f"{nome}-{t}.svg"] = f.svg(t, dur=dur)
+    for nome, svg in prontos.items():
+        grava(RAIZ / "rabiscos" / nome, svg)
+    return True
 
 
-def grafico(repos):
-    alt = "Projetos por linguagem: " + ", ".join(f"{l} {v}" for l, v in conta_linguagens(repos))
-    return ('<picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/linguagens-escuro.svg">'
-            f'<img src="rabiscos/linguagens-claro.svg" alt="{html.escape(alt)}"></picture>')
+def arquivo_grafico(idioma):
+    """Só o gráfico tem palavras dentro do desenho, então só ele tem um arquivo por idioma."""
+    return "linguagens" + ("" if idioma == PADRAO else "-" + IDIOMAS[idioma].curto)
 
 
-def deploy(agora):
+def grafico(repos, idioma=PADRAO):
+    partes = []
+    for l, p, e in conta_linguagens(repos):
+        soma = [texto("lista.projetos" if p > 1 else "lista.projeto", idioma, n=p)] * (p > 0)
+        soma += [texto("grafico.exercicios_n" if e > 1 else "grafico.exercicio_n", idioma, n=e)] * (e > 0)
+        partes.append(texto("grafico.linguagem", idioma, nome=l, conta=texto("grafico.e", idioma).join(soma)))
+    alt, nome = texto("grafico.alt", idioma, lista=texto("grafico.entre", idioma).join(partes)), arquivo_grafico(idioma)
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{recurso(f"rabiscos/{nome}-escuro.svg", idioma)}">'
+            f'<img src="{recurso(f"rabiscos/{nome}-claro.svg", idioma)}" alt="{html.escape(alt)}"></picture>')
+
+
+def sorte(agora):
+    """A lua, se é sexta e o número do dado: o que o dia decide, igual para todos os idiomas."""
     hoje = agora.astimezone(BRASILIA)
-    nome, n = fase(agora), random.Random(hoje.strftime("%Y-%m-%d")).randint(1, 20)
-    texto = SEXTA if hoje.weekday() == 4 else DEPLOY[nome]
-    return (f'<p>{figura("lua-" + nome)}<br>\n{texto}<br clear="left"></p>\n\n'
-            f'<p>{figura(f"d20-{n}")}<br>\n<b>d20 do dia: {n}.</b> {D20[n - 1]}<br clear="left"></p>')
+    return fase(agora), hoje.weekday() == 4, random.Random(hoje.strftime("%Y-%m-%d")).randint(1, 20)
 
 
-def troca(texto, marca, novo):
-    return re.sub(rf"(<!-- {marca} -->).*?(<!-- /{marca} -->)", lambda m: f"{m[1]}\n\n{novo}\n\n{m[2]}", texto, flags=re.S)
+def deploy(dia, idioma=PADRAO):
+    nome, sexta, n = dia
+    chave = "deploy." + ("sexta" if sexta else nome)
+    decisao = texto("deploy.linha", idioma, resposta=texto(chave + ".resposta", idioma), porque=texto(chave + ".porque", idioma))
+    dado = texto("dado.linha", idioma, n=n, resposta=texto(f"dado.respostas.{n - 1}", idioma))
+    return (f'<p>{figura("lua-" + nome, texto("lua." + nome, idioma), idioma=idioma)}<br>\n{decisao}<br clear="left"></p>\n\n'
+            f'<p>{figura(f"d20-{n}", texto("dado.alt", idioma, n=n), idioma=idioma)}<br>\n{dado}<br clear="left"></p>')
 
 
-def main():
-    p = RAIZ / "README.md"
-    agora = datetime.now(timezone.utc)
-    t = troca(p.read_text(encoding="utf-8"), "deploy", deploy(agora))
-    try:
-        repos = coleta()
-        novo = troca(t, "projetos", projetos(repos, agora.astimezone(BRASILIA)))
-        t = troca(novo, "linguagens", grafico(repos))
-        desenha(repos)
-    except (OSError, ValueError, KeyError) as e:  # sem API, tudo o que depende dela fica como está
-        print("projetos não atualizados:", repr(e), file=sys.stderr)
-    p.write_text(t, encoding="utf-8")
+def bloco(pagina, marca):
+    m = re.search(rf"<!-- {marca} -->\n(.*?)\n<!-- /{marca} -->", pagina, re.S)
+    return m[1].strip() if m else ""
+
+
+def troca(pagina, marca, novo):
+    return re.sub(rf"(<!-- {marca} -->).*?(<!-- /{marca} -->)", lambda m: f"{m[1]}\n\n{novo}\n\n{m[2]}", pagina, flags=re.S)
+
+
+def monta(modelo, idioma, blocos):
+    """O modelo com os textos do idioma e as partes vivas no lugar."""
+    fixos = {"raiz": recurso("", idioma), "seletor": seletor(idioma)}
+    t = re.sub(r"\{\{([\w.]+)\}\}", lambda m: fixos[m[1]] if m[1] in fixos else texto(m[1], idioma), modelo)
+    for marca, novo in blocos.items():
+        t = troca(t, marca, novo)
+    return t
+
+
+def vivos_do(repos, desenhou, dia, idioma, antes):
+    """As partes vivas. Sem a API, ou sem o gráfico novo, vale o que a página já mostrava."""
+    b = {m: bloco(antes, m) for m in ("destaques", "projetos", "linguagens")} | {"deploy": deploy(dia, idioma)}
+    if repos:
+        principais, outros = separa(repos)
+        b |= {"destaques": "\n\n".join(destaque(r, idioma) for r in principais), "projetos": projetos(outros, idioma)}
+        if desenhou:  # a legenda do gráfico só muda junto com ele
+            b["linguagens"] = grafico(repos, idioma)
+    return b
+
+
+def main(args=()):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--guarda", type=Path, help="grava aqui a coleta, para refazer as páginas depois da tradução")
+    ap.add_argument("--usa", type=Path, help="refaz as páginas com uma coleta guardada, sem consultar a API")
+    a = ap.parse_args(args)
+    idiomas, repos, desenhou = i18n.legiveis(), None, False
+    if a.usa:
+        salvo = json.loads(a.usa.read_text(encoding="utf-8"))
+        agora, repos = datetime.fromisoformat(salvo["agora"]), salvo["repos"]
+    else:
+        agora = datetime.now(timezone.utc)
+        try:
+            repos = coleta()
+        except (OSError, HTTPException, ValueError, KeyError) as e:  # sem API, tudo o que depende dela fica como está
+            print("projetos não atualizados:", repr(e), file=sys.stderr)
+    if a.guarda:
+        a.guarda.write_text(json.dumps({"agora": agora.isoformat(), "repos": repos}), encoding="utf-8")
+    if repos:
+        desenhou = desenha(repos, idiomas)
+        i18n.grava_json("pendentes.json", i18n.pendencias([(r["name"], *x) for r in repos for x in textos_do(r)], idiomas))
+    dia, modelo = sorte(agora), (i18n.PASTA / "modelo.md").read_text(encoding="utf-8")
+    for idioma in idiomas:
+        dados = IDIOMAS[idioma]
+        p = RAIZ / dados.pagina
+        antes = p.read_text(encoding="utf-8") if p.exists() else ""
+        try:
+            blocos = vivos_do(repos, desenhou, dia, idioma, antes)
+            pagina = monta(modelo, idioma, blocos)
+        except (KeyError, ValueError, IndexError) as e:  # texto com defeito em um idioma não derruba os outros
+            print(f"{dados.pagina} não atualizado:", repr(e), file=sys.stderr)
+            continue
+        # página pela metade não vai ao ar; com a coleta em mãos, lista vazia é só uma lista vazia
+        faltam = [m for m, v in blocos.items() if not v and not (repos and m in ("destaques", "projetos"))]
+        if faltam:
+            print(f"{dados.pagina} não atualizado: faltam", faltam, file=sys.stderr)
+        else:
+            grava(p, pagina)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
