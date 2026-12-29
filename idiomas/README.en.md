@@ -161,8 +161,8 @@ Each project is a book, from oldest to newest. The thickness of the spine comes 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/lua-cheia-escuro.svg"><img src="../rabiscos/lua-cheia-claro.svg" width="84" align="left" alt="Full moon"></picture><br>
 <b>Go ahead.</b> Full moon, ripe for the picking.<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-9-escuro.svg"><img src="../rabiscos/d20-9-claro.svg" width="84" align="left" alt="Twenty-sided die showing 9"></picture><br>
-<b>d20 of the day: 9.</b> Restarting fixed it. Nobody knows why.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-15-escuro.svg"><img src="../rabiscos/d20-15-claro.svg" width="84" align="left" alt="Twenty-sided die showing 15"></picture><br>
+<b>d20 of the day: 15.</b> Didn't even need the rollback.<br clear="left"></p>
 
 <!-- /deploy -->
 

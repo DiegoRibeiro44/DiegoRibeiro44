@@ -161,8 +161,8 @@ Cada proyecto es un libro, del más antiguo al más nuevo. El grosor del lomo vi
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/lua-cheia-escuro.svg"><img src="../rabiscos/lua-cheia-claro.svg" width="84" align="left" alt="Luna llena"></picture><br>
 <b>Adelante.</b> Luna llena, está en su punto.<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-9-escuro.svg"><img src="../rabiscos/d20-9-claro.svg" width="84" align="left" alt="Dado de veinte caras que muestra 9"></picture><br>
-<b>d20 del día: 9.</b> Se arregló al reiniciar. Nadie sabe por qué.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-15-escuro.svg"><img src="../rabiscos/d20-15-claro.svg" width="84" align="left" alt="Dado de veinte caras que muestra 15"></picture><br>
+<b>d20 del día: 15.</b> Ni hizo falta el rollback.<br clear="left"></p>
 
 <!-- /deploy -->
 

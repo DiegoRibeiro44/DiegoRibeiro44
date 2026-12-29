@@ -161,8 +161,8 @@ Cada projeto é um livro, do mais antigo ao mais novo. A grossura da lombada vem
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/lua-cheia-escuro.svg"><img src="rabiscos/lua-cheia-claro.svg" width="84" align="left" alt="Lua cheia"></picture><br>
 <b>Pode.</b> Lua cheia, está no ponto.<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/d20-9-escuro.svg"><img src="rabiscos/d20-9-claro.svg" width="84" align="left" alt="Dado de vinte lados mostrando 9"></picture><br>
-<b>d20 do dia: 9.</b> Reiniciar resolveu. Ninguém sabe por quê.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/d20-15-escuro.svg"><img src="rabiscos/d20-15-claro.svg" width="84" align="left" alt="Dado de vinte lados mostrando 15"></picture><br>
+<b>d20 do dia: 15.</b> O rollback nem foi preciso.<br clear="left"></p>
 
 <!-- /deploy -->
 
