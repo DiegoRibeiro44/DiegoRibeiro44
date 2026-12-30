@@ -158,11 +158,11 @@ Cada projeto é um livro, do mais antigo ao mais novo. A grossura da lombada vem
 
 <!-- deploy -->
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/lua-cheia-escuro.svg"><img src="rabiscos/lua-cheia-claro.svg" width="84" align="left" alt="Lua cheia"></picture><br>
-<b>Pode.</b> Lua cheia, está no ponto.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/lua-minguante-escuro.svg"><img src="rabiscos/lua-minguante-claro.svg" width="84" align="left" alt="Lua minguante"></picture><br>
+<b>Só se for para apagar código.</b> Lua minguante é de podar.<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/d20-15-escuro.svg"><img src="rabiscos/d20-15-claro.svg" width="84" align="left" alt="Dado de vinte lados mostrando 15"></picture><br>
-<b>d20 do dia: 15.</b> O rollback nem foi preciso.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/d20-17-escuro.svg"><img src="rabiscos/d20-17-claro.svg" width="84" align="left" alt="Dado de vinte lados mostrando 17"></picture><br>
+<b>d20 do dia: 17.</b> Passou no code review de primeira.<br clear="left"></p>
 
 <!-- /deploy -->
 

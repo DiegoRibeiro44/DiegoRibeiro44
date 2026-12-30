@@ -158,11 +158,11 @@ Cada proyecto es un libro, del más antiguo al más nuevo. El grosor del lomo vi
 
 <!-- deploy -->
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/lua-cheia-escuro.svg"><img src="../rabiscos/lua-cheia-claro.svg" width="84" align="left" alt="Luna llena"></picture><br>
-<b>Adelante.</b> Luna llena, está en su punto.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/lua-minguante-escuro.svg"><img src="../rabiscos/lua-minguante-claro.svg" width="84" align="left" alt="Luna menguante"></picture><br>
+<b>Solo si es para borrar código.</b> La luna menguante es para podar.<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-15-escuro.svg"><img src="../rabiscos/d20-15-claro.svg" width="84" align="left" alt="Dado de veinte caras que muestra 15"></picture><br>
-<b>d20 del día: 15.</b> Ni hizo falta el rollback.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-17-escuro.svg"><img src="../rabiscos/d20-17-claro.svg" width="84" align="left" alt="Dado de veinte caras que muestra 17"></picture><br>
+<b>d20 del día: 17.</b> Pasó el code review a la primera.<br clear="left"></p>
 
 <!-- /deploy -->
 

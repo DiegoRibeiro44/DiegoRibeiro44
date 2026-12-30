@@ -158,11 +158,11 @@
 
 <!-- deploy -->
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/lua-cheia-escuro.svg"><img src="../rabiscos/lua-cheia-claro.svg" width="84" align="left" alt="满月"></picture><br>
-<b>可以。</b>满月当空，火候正好。<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/lua-minguante-escuro.svg"><img src="../rabiscos/lua-minguante-claro.svg" width="84" align="left" alt="下弦月"></picture><br>
+<b>除非是去删代码。</b>下弦月适合修剪枝叶。<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-15-escuro.svg"><img src="../rabiscos/d20-15-claro.svg" width="84" align="left" alt="二十面骰子，掷出 15"></picture><br>
-<b>今日 d20：15。</b>连回滚都没用上。<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-17-escuro.svg"><img src="../rabiscos/d20-17-claro.svg" width="84" align="left" alt="二十面骰子，掷出 17"></picture><br>
+<b>今日 d20：17。</b>代码评审一次通过。<br clear="left"></p>
 
 <!-- /deploy -->
 
