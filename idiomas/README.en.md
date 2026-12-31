@@ -161,8 +161,8 @@ Each project is a book, from oldest to newest. The thickness of the spine comes 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/lua-minguante-escuro.svg"><img src="../rabiscos/lua-minguante-claro.svg" width="84" align="left" alt="Waning moon"></picture><br>
 <b>Only if it's to delete code.</b> A waning moon is for pruning.<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-17-escuro.svg"><img src="../rabiscos/d20-17-claro.svg" width="84" align="left" alt="Twenty-sided die showing 17"></picture><br>
-<b>d20 of the day: 17.</b> Passed code review on the first try.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-5-escuro.svg"><img src="../rabiscos/d20-5-claro.svg" width="84" align="left" alt="Twenty-sided die showing 5"></picture><br>
+<b>d20 of the day: 5.</b> Conflict in package-lock.<br clear="left"></p>
 
 <!-- /deploy -->
 

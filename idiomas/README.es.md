@@ -161,8 +161,8 @@ Cada proyecto es un libro, del más antiguo al más nuevo. El grosor del lomo vi
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/lua-minguante-escuro.svg"><img src="../rabiscos/lua-minguante-claro.svg" width="84" align="left" alt="Luna menguante"></picture><br>
 <b>Solo si es para borrar código.</b> La luna menguante es para podar.<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-17-escuro.svg"><img src="../rabiscos/d20-17-claro.svg" width="84" align="left" alt="Dado de veinte caras que muestra 17"></picture><br>
-<b>d20 del día: 17.</b> Pasó el code review a la primera.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-5-escuro.svg"><img src="../rabiscos/d20-5-claro.svg" width="84" align="left" alt="Dado de veinte caras que muestra 5"></picture><br>
+<b>d20 del día: 5.</b> Conflicto en el package-lock.<br clear="left"></p>
 
 <!-- /deploy -->
 

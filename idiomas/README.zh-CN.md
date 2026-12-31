@@ -161,8 +161,8 @@
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/lua-minguante-escuro.svg"><img src="../rabiscos/lua-minguante-claro.svg" width="84" align="left" alt="下弦月"></picture><br>
 <b>除非是去删代码。</b>下弦月适合修剪枝叶。<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-17-escuro.svg"><img src="../rabiscos/d20-17-claro.svg" width="84" align="left" alt="二十面骰子，掷出 17"></picture><br>
-<b>今日 d20：17。</b>代码评审一次通过。<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-5-escuro.svg"><img src="../rabiscos/d20-5-claro.svg" width="84" align="left" alt="二十面骰子，掷出 5"></picture><br>
+<b>今日 d20：5。</b>package-lock 冲突了。<br clear="left"></p>
 
 <!-- /deploy -->
 

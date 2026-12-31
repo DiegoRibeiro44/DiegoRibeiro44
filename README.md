@@ -161,8 +161,8 @@ Cada projeto é um livro, do mais antigo ao mais novo. A grossura da lombada vem
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/lua-minguante-escuro.svg"><img src="rabiscos/lua-minguante-claro.svg" width="84" align="left" alt="Lua minguante"></picture><br>
 <b>Só se for para apagar código.</b> Lua minguante é de podar.<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/d20-17-escuro.svg"><img src="rabiscos/d20-17-claro.svg" width="84" align="left" alt="Dado de vinte lados mostrando 17"></picture><br>
-<b>d20 do dia: 17.</b> Passou no code review de primeira.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/d20-5-escuro.svg"><img src="rabiscos/d20-5-claro.svg" width="84" align="left" alt="Dado de vinte lados mostrando 5"></picture><br>
+<b>d20 do dia: 5.</b> Conflito no package-lock.<br clear="left"></p>
 
 <!-- /deploy -->
 
