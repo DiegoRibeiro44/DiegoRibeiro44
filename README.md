@@ -159,10 +159,10 @@ Cada projeto é um livro, do mais antigo ao mais novo. A grossura da lombada vem
 <!-- deploy -->
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/lua-minguante-escuro.svg"><img src="rabiscos/lua-minguante-claro.svg" width="84" align="left" alt="Lua minguante"></picture><br>
-<b>Só se for para apagar código.</b> Lua minguante é de podar.<br clear="left"></p>
+<b>Não.</b> É sexta-feira, e não há lua que ajude.<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/d20-5-escuro.svg"><img src="rabiscos/d20-5-claro.svg" width="84" align="left" alt="Dado de vinte lados mostrando 5"></picture><br>
-<b>d20 do dia: 5.</b> Conflito no package-lock.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/d20-20-escuro.svg"><img src="rabiscos/d20-20-claro.svg" width="84" align="left" alt="Dado de vinte lados mostrando 20"></picture><br>
+<b>d20 do dia: 20.</b> Acerto crítico. Funcionou de primeira.<br clear="left"></p>
 
 <!-- /deploy -->
 
