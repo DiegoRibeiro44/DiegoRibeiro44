@@ -159,10 +159,10 @@ Cada projeto é um livro, do mais antigo ao mais novo. A grossura da lombada vem
 <!-- deploy -->
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/lua-minguante-escuro.svg"><img src="rabiscos/lua-minguante-claro.svg" width="84" align="left" alt="Lua minguante"></picture><br>
-<b>Não.</b> É sexta-feira, e não há lua que ajude.<br clear="left"></p>
+<b>Só se for para apagar código.</b> Lua minguante é de podar.<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/d20-20-escuro.svg"><img src="rabiscos/d20-20-claro.svg" width="84" align="left" alt="Dado de vinte lados mostrando 20"></picture><br>
-<b>d20 do dia: 20.</b> Acerto crítico. Funcionou de primeira.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="rabiscos/d20-11-escuro.svg"><img src="rabiscos/d20-11-claro.svg" width="84" align="left" alt="Dado de vinte lados mostrando 11"></picture><br>
+<b>d20 do dia: 11.</b> Aprovado, com três comentários no review.<br clear="left"></p>
 
 <!-- /deploy -->
 

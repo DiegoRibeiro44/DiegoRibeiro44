@@ -159,10 +159,10 @@ Each project is a book, from oldest to newest. The thickness of the spine comes 
 <!-- deploy -->
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/lua-minguante-escuro.svg"><img src="../rabiscos/lua-minguante-claro.svg" width="84" align="left" alt="Waning moon"></picture><br>
-<b>No.</b> It's Friday, and no moon can help with that.<br clear="left"></p>
+<b>Only if it's to delete code.</b> A waning moon is for pruning.<br clear="left"></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-20-escuro.svg"><img src="../rabiscos/d20-20-claro.svg" width="84" align="left" alt="Twenty-sided die showing 20"></picture><br>
-<b>d20 of the day: 20.</b> Critical hit. Worked on the first try.<br clear="left"></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="../rabiscos/d20-11-escuro.svg"><img src="../rabiscos/d20-11-claro.svg" width="84" align="left" alt="Twenty-sided die showing 11"></picture><br>
+<b>d20 of the day: 11.</b> Approved, with three review comments.<br clear="left"></p>
 
 <!-- /deploy -->
 
